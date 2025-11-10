@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Library Portal - Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="checkAuth()">
+  <nav class="nav neon-card">
+    <div class="nav-left"><span class="brand-sm">📚 Smart Library Portal</span></div>
+    <div class="nav-right">
+      <span id="welcomeText" class="muted"></span>
+      <button class="round-btn" onclick="logout()">⎋</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="grid">
+      <div class="dash-card neon-card" onclick="go('books.html')">
+        <h3>📘 Manage Books</h3>
+        <p>Add, Edit, Search, Issue</p>
+      </div>
+      <div class="dash-card neon-card" onclick="go('members.html')">
+        <h3>🧑‍🤝‍🧑 Members</h3>
+        <p>Add / Edit / View</p>
+      </div>
+      <div class="dash-card neon-card" onclick="go('issue.html')">
+        <h3>📖 Issue / Return</h3>
+        <p>Borrow, Return, Fine</p>
+      </div>
+      <div class="dash-card neon-card" onclick="go('reports.html')">
+        <h3>📊 Reports</h3>
+        <p>Analytics & Summary</p>
+      </div>
+    </section>
+
+    <section class="panel neon-card" style="margin-top:20px;">
+      <h2>Quick Stats</h2>
+      <div class="stats" id="quickStats"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      checkAuth();
+      renderQuickStats();
+    });
+  </script>
+</body>
+</html>

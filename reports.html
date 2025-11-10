@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reports - Smart Library Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="checkAuth()">
+  <nav class="nav neon-card">
+    <div class="nav-left"><span class="brand-sm">📚 Smart Library Portal</span></div>
+    <div class="nav-right">
+      <button class="round-btn" onclick="go('home.html')">🏠</button>
+      <button class="round-btn" onclick="logout()">⎋</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="panel neon-card">
+      <h3>Library Reports</h3>
+      <div id="reportArea"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      checkAuth();
+      renderReports();
+    });
+  </script>
+</body>
+</html>

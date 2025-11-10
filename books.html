@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Books - Smart Library Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="checkAuth()">
+  <nav class="nav neon-card">
+    <div class="nav-left"><span class="brand-sm">📚 Smart Library Portal</span></div>
+    <div class="nav-right">
+      <button class="round-btn" onclick="go('home.html')">🏠</button>
+      <button class="round-btn" onclick="logout()">⎋</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="tabs neon-card">
+      <button class="tab active" data-tab="add" onclick="switchTab(event)">➕ Add Book</button>
+      <button class="tab" data-tab="view" onclick="switchTab(event)">📚 View Books</button>
+      <button class="tab" data-tab="search" onclick="switchTab(event)">🔍 Search</button>
+      <button class="tab" data-tab="issued" onclick="switchTab(event)">🕒 Issued Books</button>
+    </div>
+
+    <div id="tab-add" class="tab-content neon-card active">
+      <h3>Add New Book</h3>
+      <div class="form-row">
+        <input id="bookTitle" placeholder="Title" />
+        <input id="bookAuthor" placeholder="Author" />
+        <input id="bookCategory" placeholder="Category" />
+        <input id="bookCopies" type="number" value="1" min="1" />
+      </div>
+      <button class="btn" onclick="addBook()">Add Book</button>
+      <p class="muted">IDs auto-generated (REF001, REF002...)</p>
+    </div>
+
+    <div id="tab-view" class="tab-content neon-card">
+      <h3>All Books</h3>
+      <div id="booksContainer" class="hybrid-list"></div>
+    </div>
+
+    <div id="tab-search" class="tab-content neon-card">
+      <h3>Search Books</h3>
+      <input id="searchQuery" placeholder="Search by title/author/category" />
+      <button class="btn" onclick="performSearch()">Search</button>
+      <div id="searchResults" class="hybrid-list" style="margin-top:10px;"></div>
+    </div>
+
+    <div id="tab-issued" class="tab-content neon-card">
+      <h3>Issued Books</h3>
+      <table class="table" id="issuedTable">
+        <thead><tr><th>Book</th><th>Member</th><th>Issue Date</th><th>Due Date</th><th>Fine (₹)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      checkAuth();
+      renderBooks();
+      renderIssuedTable();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Issue - Smart Library Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="checkAuth()">
+  <nav class="nav neon-card">
+    <div class="nav-left"><span class="brand-sm">📚 Smart Library Portal</span></div>
+    <div class="nav-right">
+      <button class="round-btn" onclick="go('home.html')">🏠</button>
+      <button class="round-btn" onclick="logout()">⎋</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="panel neon-card">
+      <h3>Issue Book</h3>
+      <div class="form-row">
+        <input id="issueBookId" placeholder="REFERENCE ID (e.g., REF001)" />
+        <input id="issueMemberId" placeholder="Member ID (e.g., M001)" />
+      </div>
+      <button class="btn" onclick="issueBook()">Issue</button>
+    </div>
+
+    <div class="panel neon-card" style="margin-top:20px;">
+      <h3>Return Book</h3>
+      <div class="form-row">
+        <input id="returnBookId" placeholder="Book ID" />
+        <input id="returnMemberId" placeholder="Member ID" />
+      </div>
+      <button class="btn" onclick="returnBook()">Return</button>
+      <p class="muted">Fine per day: ₹100. Max 3 books per member.</p>
+    </div>
+
+    <div class="panel neon-card" style="margin-top:20px;">
+      <h3>Member Borrowed Books</h3>
+      <div class="form-row">
+        <input id="viewMemberId" placeholder="Member ID" />
+        <button class="btn" onclick="viewBorrowed()">View</button>
+      </div>
+      <div id="borrowedList" class="hybrid-list" style="margin-top:10px;"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> checkAuth());
+  </script>
+</body>
+</html>

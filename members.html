@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Members - Smart Library Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body onload="checkAuth()">
+  <nav class="nav neon-card">
+    <div class="nav-left"><span class="brand-sm">📚 Smart Library Portal</span></div>
+    <div class="nav-right">
+      <button class="round-btn" onclick="go('home.html')">🏠</button>
+      <button class="round-btn" onclick="logout()">⎋</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="panel neon-card">
+      <h3>Add Member</h3>
+      <div class="form-row">
+        <input id="memberName" placeholder="Member Name" />
+        <input id="memberId" placeholder="Member ID (auto if blank)" />
+      </div>
+      <button class="btn" onclick="addMember()">Add Member</button>
+    </div>
+
+    <div class="panel neon-card" style="margin-top:20px;">
+      <h3>All Members</h3>
+      <div id="membersList" class="hybrid-list"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      checkAuth();
+      renderMembers();
+    });
+  </script>
+</body>
+</html>

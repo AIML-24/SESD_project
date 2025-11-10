@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Library Portal - Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-body">
+  <div class="login-wrap">
+    <div class="login-card neon-card">
+      <h1 class="brand">📚 Smart Library Portal</h1>
+
+      <div class="login-form">
+        <input id="username" placeholder="Username" />
+        <input id="password" type="password" placeholder="Password" />
+        <select id="role">
+          <option value="admin">Admin</option>
+          <option value="student">Student</option>
+        </select>
+        <button class="btn" onclick="handleLogin()">Login</button>
+        <p class="hint">Admin: admin / admin123  |  Student: student / stud123</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // initialize data on first load (if not present)
+    if (!localStorage.getItem('slp_init')) {
+      window.addEventListener('load', ()=> window.appInit && window.appInit());
+    }
+  </script>
+</body>
+</html>
